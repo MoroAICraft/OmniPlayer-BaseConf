@@ -1,0 +1,42 @@
+bat: cmd.com
+bas: basic.com
+txt,new,ext,ini,nfo,diz: texted.com
+bmp: scratch.com
+gif,jpg,png,htm,svg: browser.com -f
+16c,scr,fnt,img,3  ,888,y  ,+  ,-  ,plc,mc ,mcx,grf,ch$,mg1,mg2,mg4,mg8,rm ,mlt,53c,atr,zxs: view.com
+mt3,m  ,et ,etc,cmp: player.com
+s98: s98_play.com
+zip,gz : pkunzip.com
+tar: tar.com
+rar: unrar.com
+trd,scl,fdi,tap: dmm.com -Za
+sna,b  ,z80: nmisvc.com
+thk: texted.com
+x86: x86.com
+ch8: NSChip.com
+ps6: ps6_play.com
+bbp: BBPlayer.com
+v20: vic20.com
+bk : bk.com
+unt: untr.com
+z5 : zxzvm.com
+ogg,aac: gp.com
+sca: scaview.com
+wav: playwav.com
+ans: ansiview.com
+sxg: sxgview.com
+zxv: tgvplay.com
+saa,tfc,tfd,tfm,tfe,pt2,pt3,mod,mp3,mid,mwm,vgm: gp.com
+vgz,gpl,s3m,asc,ay ,fls,ftc,gtr,psc,psg,pt1,ts : gp.com
+vtx,ym ,fur,fxm,sqt,stc,stp,cop: gp.com
+xps,yps: gp.com
+ayc: gp.com
+sng: gp.com
+128: gp.com
+sks: gp.com
+snd: gp.com
+fym: gp.com
+mtc: gp.com
+vt2: gp.com
+mfm: gp.com
+mbm: gp.com

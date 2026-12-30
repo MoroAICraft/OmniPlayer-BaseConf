@@ -1,0 +1,25 @@
+    DEVICE ZXSPECTRUM128
+    org #312d
+    ld b,7
+    call #10ea
+    ld a,h
+    or a
+    jr nz,#315d
+    ld de,#0d10
+    call #06ae
+    ld b,8
+    call #10ea
+    ld a,h
+    or a
+    jr nz,#315d
+    jp #0b1f
+beforeOptions:
+    ld b,9
+    call #10ea
+    ld a,h
+    or a
+    jr nz,#315d
+    jp #05bc
+    assert $<=#315d
+    defs #315d-$
+    savebin "route273.bin",#312d,$-#312d

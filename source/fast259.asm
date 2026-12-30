@@ -1,0 +1,147 @@
+; 259. NedoOS ZXAYEMUL
+ DEVICE ZXSPECTRUM128
+ ORG #540b
+init258:
+ ; Same initial state as 257. Keep IX intact even if NedoOS OPEN
+ ; fails before the checked overlay has entered its own IX/IY guard.
+ xor a
+ ld (#54f3),a
+ ld hl,#ffff
+ ld (#54f4),hl
+ ld hl,#456e
+ ld (#450b),hl
+ ld (#4553),hl
+ ld hl,#61ed
+ ld b,16
+.clear:
+ ld (hl),a
+ inc hl
+ djnz .clear
+ ld a,'3'
+ ld (#431a),a
+ ld a,'1'
+ ld (#431e),a
+ ld (#42f1),a
+ ld hl,(#782b)
+ ld a,h
+ cp #40
+ jr nc,.go
+ cp 2
+ ret nz
+ dec l
+ ret nz
+ ld a,(#7808)
+ rst #20
+ ld hl,#8201
+ ld de,#5482
+ ld b,12
+ call #547a
+ jr nz,.back
+ ld hl,#834b
+ ld b,13
+ call #547a
+ jr nz,.back
+ ld a,(#0ffb)
+ cp 2
+ jr c,.go
+ ld hl,(#7827)
+ ld a,l
+ xor 2
+ or h
+ jr nz,.go
+ ld a,l
+ ld (#53a4),a
+.go:
+ push ix
+ call #6200
+ pop ix
+.back:
+ jp #413b
+ ASSERT $<=#547a
+ ds #547a-$,0
+ SAVEBIN "init258.bin",init258,$-init258
+ ORG #8000
+ INCBIN "gpay249.bin",0,#285
+gate258:
+ push ix
+ push iy
+ ld hl,(#782b)
+ ld de,#0201
+ or a
+ sbc hl,de
+ jp nz,detect258
+ ; Rob F uses the whole area after 837F. Return into the lower stub.
+ call #8000
+drop258:
+ pop iy
+ pop ix
+ jp #641f
+return258:
+ ld hl,#657e
+ ld (#65b0),hl
+ ld hl,#0c00
+ ld (#56a4),hl
+ INCLUDE "restore258.inc"
+ ld hl,#b000
+ ld de,#6800
+ ld bc,#0470
+ ldir
+ jp #657e
+ ASSERT $<=#8380
+ ds #8380-$,0
+ INCBIN "gpay249.bin",#380,#480
+ ASSERT $==#8800
+ MACRO local258
+ DISP #6800
+ ld a,(#7800)
+ rst #20
+ jp return258
+ ENDM
+ ; The host 257 VM filters FE. Retain the guest bit without writing
+ ; a guest port into NedoOS. Trace this store in the model only.
+ MACRO speaker258
+ ld (guestBit258),a
+ ENDM
+guestBit258 equ #6c6f
+detect258:
+ ld a,(#780c)
+ or a
+ jp nz,drop258
+ ld a,(#780d)
+ cp 4
+ jp nz,drop258
+ ld a,(#470b)
+ or a
+ jp nz,drop258
+ ; The four values in 7808..0B are the actual NedoOS handles.
+ ; Save the loader incl. the 257 guard before using its retired buffer.
+ ld a,(#780b)
+ rst #28
+ ld hl,#6800
+ ld de,#b000
+ ld bc,#0470
+ ldir
+ call test258
+ ld hl,(#6800)
+ ld de,#003a
+ or a
+ sbc hl,de
+ jp nz,drop258
+ ld a,(#6802)
+ cp #78
+ jp nz,drop258
+ ; Keep the one auxiliary page alive as a raw allocation until the
+ ; normal 65AF close/reload. Restore before 658F releases the handle.
+ ld a,(#780e)
+ ld (#7800),a
+ ld a,1
+ ld (#780c),a
+ ld hl,#6800
+ ld (#65b0),hl
+ pop iy
+ pop ix
+ ret
+ INCLUDE "loops259.inc"
+end258:
+ ASSERT end258<=#af89
+ SAVEBIN "fast259.bin",#8000,$-#8000
